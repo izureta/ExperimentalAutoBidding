@@ -1,4 +1,3 @@
-import sys
 import math
 
 
@@ -16,22 +15,22 @@ class PidController:
         self.cur_signal = {}
 
     @staticmethod
-    def clac_error_p(actual_value, expect_value):
+    def calc_error_p(actual_value, expect_value):
         return math.log(max(actual_value, 1e-7)) - math.log(max(expect_value, 1e-7))
 
-    def clac_error_i(self, error_p, prev_error_i):
+    def calc_error_i(self, error_p, prev_error_i):
         return error_p + self.smooth_i * prev_error_i
 
     @staticmethod
-    def clac_error_d(error_p, prev_error_p):
+    def calc_error_d(error_p, prev_error_p):
         return error_p - prev_error_p
 
     def calculate_error(self, actual_value, expect_value):
         self.cur_signal["actual_value"] = actual_value
         self.cur_signal["expect_value"] = expect_value
-        error_p = self.clac_error_p(actual_value, expect_value)
-        error_i = self.clac_error_i(error_p, self.pre_signal["error_i"])
-        error_d = self.clac_error_d(error_p, self.pre_signal["error_p"])
+        error_p = self.calc_error_p(actual_value, expect_value)
+        error_i = self.calc_error_i(error_p, self.pre_signal["error_i"])
+        error_d = self.calc_error_d(error_p, self.pre_signal["error_p"])
 
         self.cur_signal["error_p"] = error_p
         self.cur_signal["error_i"] = error_i
@@ -65,5 +64,5 @@ class PidController:
             next_param = self.min_output
         self.cur_signal["param"] = next_param
         self.pre_signal = self.cur_signal
-        print("actual_value: {} expect_value: {} pre_param: {} next_param: {}".format(actual_value, expect_value, pre_param, next_param))
+        # print("actual_value: {} expect_value: {} pre_param: {} next_param: {}".format(actual_value, expect_value, pre_param, next_param))
         return cur_signal["param"]

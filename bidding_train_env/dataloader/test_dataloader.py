@@ -12,7 +12,7 @@ class TestDataLoader:
     Offline evaluation data loader.
     """
 
-    def __init__(self, file_path="./data/log.csv"):
+    def __init__(self, file_path):
         """
         Initialize the data loader.
         Args:
@@ -32,38 +32,38 @@ class TestDataLoader:
             pd.DataFrame: The raw data as a DataFrame.
         """
         if os.path.exists(self.raw_data_path):
-            with open(self.raw_data_path, 'rb') as file:
+            with open(self.raw_data_path, "rb") as file:
                 return pickle.load(file)
         else:
-            tem = pd.read_csv(self.file_path)
-            with open(self.raw_data_path, 'wb') as file:
-                pickle.dump(tem, file)
-            return tem
+            df = pd.read_csv(self.file_path)
+            with open(self.raw_data_path, "wb") as file:
+                pickle.dump(df, file)
+            return df
 
     def _get_test_data_dict(self):
         """
-        Group and sort the raw data by deliveryPeriodIndex and advertiserNumber.
+        Group and sort the raw data
 
         Returns:
             list: A list of group keys.
             dict: A dictionary with grouped data.
 
         """
-        grouped_data = self.raw_data.sort_values('timeStepIndex').groupby(['deliveryPeriodIndex', 'advertiserNumber', 'advertiserCategoryIndex', 'budget', 'CPAConstraint'])
+        grouped_data = self.raw_data.sort_values("time_step_index").groupby(["delivery_period_index", "advertiser_id", "budget", "cpc_upper", "cpc_lower", "max_time_step_index"])
         data_dict = {key: group for key, group in grouped_data}
         return list(data_dict.keys()), data_dict
 
     def mock_data(self, key):
         """
-        Get training data based on deliveryPeriodIndex and advertiserNumber, and construct the test data.
+        Get training data based on delivery_period_index and advertiser_id, and construct the test data.
         """
         data = self.test_dict[key]
-        pValues = data.groupby('timeStepIndex')['pValue'].apply(list).apply(np.array).tolist()
-        pValueSigmas = data.groupby('timeStepIndex')['pValueSigma'].apply(list).apply(np.array).tolist()
-        leastWinningCosts = data.groupby('timeStepIndex')['leastWinningCost'].apply(list).apply(np.array).tolist()
-        num_timeStepIndex = len(pValues)
-        return num_timeStepIndex, pValues, pValueSigmas, leastWinningCosts
+        p_values = data.groupby("time_step_index")["p_value"].apply(list).apply(np.array).to_dict()
+        least_winning_costs = data.groupby("time_step_index")["least_winning_cost"].apply(list).apply(np.array).to_dict()
+        pctrs = data.groupby("time_step_index")["pctr"].apply(list).apply(np.array).to_dict()
+        time_step_index = sorted(p_values.keys())
+        return time_step_index, p_values, least_winning_costs, pctrs
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     pass

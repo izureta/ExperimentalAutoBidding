@@ -6,21 +6,17 @@ class BaseBiddingStrategy(ABC):
     Base bidding strategy interface defining methods to be implemented.
     """
 
-    def __init__(self, budget=100, name="BaseStrategy", cpa=2, category=1, advertiserId=-1):
+    def __init__(self, budget=100, name="BaseStrategy", max_ts=1439, advertiser_id=-1, cpc_upper=1e8, cpc_lower=0):
         """
         Initialize the bidding strategy.
-        parameters:
-            @budget: the advertiser's budget for a delivery period.
-            @cpa: the CPA constraint of the advertiser.
-            @category: the index of advertiser's industry category.
-
         """
         self.budget = budget
         self.remaining_budget = budget
         self.name = name
-        self.cpa = cpa
-        self.category = category
-        self.advertiserId = advertiserId
+        self.max_ts = max_ts
+        self.advertiser_id = advertiser_id
+        self.cpc_upper = cpc_upper
+        self.cpc_lower = cpc_lower
 
     @abstractmethod
     def reset(self):
@@ -31,23 +27,11 @@ class BaseBiddingStrategy(ABC):
         pass
 
     @abstractmethod
-    def bidding(self, timeStepIndex, pValues, pValueSigmas, historyPValueInfo, historyBid,
-                historyAuctionResult, historyImpressionResult, historyLeastWinningCost):
+    def bidding(self, time_step_index, p_values, history_p_value_info, history_bid,
+                history_auction_result, history_impression_result, history_least_winning_cost):
         """
         Bids for all the opportunities in a delivery period
-
-        parameters:
-         @timeStepIndex: the index of the current decision time step.
-         @pValues: the conversion action probability.
-         @pValueSigmas: the prediction probability uncertainty.
-         @historyPValueInfo: the history predicted value and uncertainty for each opportunity.
-         @historyBid: the advertiser's history bids for each opportunity.
-         @historyAuctionResult: the history auction results for each opportunity.
-         @historyImpressionResult: the history impression result for each opportunity.
-         @historyLeastWinningCost: the history least wining costs for each opportunity.
-
         return:
             Return the bids for all the opportunities in the delivery period.
         """
-
         pass
