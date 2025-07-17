@@ -1,3 +1,16 @@
+
+<div align="center">
+  <h1>⚠️ Repository Notice</h1>
+  <p>This is a <strong>personal fork</strong> of the official BiCB repository</p>
+  <h3>Official maintained version at:</h3>
+  <a href="https://github.com/alibaba/BiCB">
+    <img src="https://img.shields.io/badge/OFFICIAL REPOSITORY-https://github.com/alibaba/BiCB-blue?style=for-the-badge&logo=github">
+  </a>
+  <p>Please visit the official repository</p>
+</div>
+
+---
+
 # Lightweight Auto-bidding based on Traffic Prediction in Live Advertising
 Official implementation of [Lightweight Auto-bidding based on Traffic Prediction in Live Advertising](https://doi.org/10.1145/3711896.3737241), accepted by **KDD 2025**. This repository provides public dataset and reproducible code for the high-frequency bidding decision problem in live streaming, so that researchers can verify the stability and effectiveness.This repository is a specialized subproject of **[AuctionNet](https://github.com/alimama-tech/AuctionNet)**. While AuctionNet provides a comprehensive framework for advertising auction mechanisms, this repository focuses specifically on **high-frequency bidding decisions** for live-streaming advertising scenarios. Future iterations of AuctionNet will incorporate these high-frequency bidding components as core features.
 
