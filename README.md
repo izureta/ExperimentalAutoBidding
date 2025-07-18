@@ -3,8 +3,8 @@
   <h1>⚠️ Repository Notice</h1>
   <p>This is a <strong>personal fork</strong> of the official BiCB repository</p>
   <h3>Official maintained version at:</h3>
-  <a href="https://github.com/alibaba/BiCB">
-    <img src="https://img.shields.io/badge/OFFICIAL REPOSITORY-https://github.com/alibaba/BiCB-blue?style=for-the-badge&logo=github">
+    <a href="https://github.com/alimama-tech/BiCB">
+    <img src="https://img.shields.io/badge/OFFICIAL_REPOSITORY-https://github.com/alimama--tech/BiCB-0066cc?style=for-the-badge&logo=github">
   </a>
   <p>Please visit the official repository</p>
 </div>
