@@ -3,4 +3,21 @@
 ./saved_model
 *.DS_Store
 *__pycache__*
-*.pyc
+*.pyc# Data files
+data/*.csv
+data/*.pickle
+data/raw_data.pickle
+
+# Model files
+saved_model/bicb_model/*.txt
+
+# Simulation results
+bicb_advertiser_*_results.csv
+bicb_simulation.log
+test_dry_run.log
+
+# Generated plots (keep comparison results)
+advertiser_*_cumulative_cost.png
+advertiser_*_cumulative_cost.csv
+advertiser_*_conversion_*.png
+advertiser_*_conversion_*.csv
